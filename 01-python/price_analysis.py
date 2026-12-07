@@ -1,4 +1,6 @@
+import numpy as np
 """Упражнение 01: вычисление описательных статистик с помощью циклов."""
+
 
 def analyze_prices_builtin(prices: list[float]) -> dict:
     """Возвращает среднее, максимум и значения выше среднего; {} для пустого списка."""
@@ -8,12 +10,12 @@ def analyze_prices_builtin(prices: list[float]) -> dict:
     count: int = len(prices)
     max_price: float = max(prices)
     sum_price: float = sum(prices)
-    price_above_avg: list[float] = []
     avg_price: float = sum_price / count
 
     price_above_avg = [price for price in prices if price > avg_price]
 
     return {"average": avg_price, "maximum": max_price, "above_average": price_above_avg}
+
 
 def analyze_prices(prices: list[float]) -> dict:
     """Возвращает среднее, максимум и значения выше среднего; {} для пустого списка."""
@@ -38,6 +40,19 @@ def analyze_prices(prices: list[float]) -> dict:
             price_above_avg.append(x)
 
     return {"average": sum_price / count, "maximum": max_price, "above_average": price_above_avg}
+
+def analyze_prices_numpy(prices: list[float]) -> dict:
+    """Вычисляет описательные статистики с помощью NumPy."""
+
+    if not prices:
+        return {}
+
+    new_prices = np.array(prices)
+    avg_price = float(new_prices.mean())
+    max_price = new_prices.max()
+    prices_above_avg = new_prices[new_prices > avg_price]
+
+    return {"average": avg_price, "maximum": max_price, "above_average": prices_above_avg.tolist()}
 
 
 if __name__ == "__main__":

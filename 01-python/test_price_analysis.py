@@ -1,5 +1,5 @@
 import pytest
-from price_analysis import analyze_prices, analyze_prices_builtin
+from price_analysis import analyze_prices, analyze_prices_builtin, analyze_prices_numpy
 
 @pytest.mark.parametrize("prices, expected", [
     ([], {}),
@@ -13,3 +13,4 @@ from price_analysis import analyze_prices, analyze_prices_builtin
 def test_analyze_prices(prices: list[float], expected: dict):
     assert analyze_prices(prices) == expected
     assert analyze_prices_builtin(prices) == expected
+    assert analyze_prices_numpy(prices) == expected
