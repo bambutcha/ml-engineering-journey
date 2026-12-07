@@ -1,7 +1,7 @@
 [project]
 name = "ml-engineering-journey"
 version = "0.1.0"
-description = "Hands-on machine learning engineering practice"
+description = "Практическое обучение машинному обучению и ML-инженерии"
 requires-python = ">=3.12"
 dependencies = []
 
