@@ -1,10 +1,10 @@
-"""Exercise 01: calculate basic descriptive statistics using loops."""
+"""Упражнение 01: вычисление описательных статистик с помощью циклов."""
 
 
 def analyze_prices(prices: list[float]) -> dict:
-    """Return average, maximum and values above average; {} for empty input."""
-    # TODO: Implement independently without sum(), max() or external libraries.
-    # Include zero and negative values.
+    """Возвращает среднее, максимум и значения выше среднего; {} для пустого списка."""
+    # TODO: Реализовать самостоятельно, без sum(), max() и сторонних библиотек.
+    # Учитывать нулевые и отрицательные значения.
     raise NotImplementedError
 
 
