@@ -1,15 +1,16 @@
-# Learning journal
+# Журнал обучения
 
-Status labels: not started, in progress, demonstrated.
+Статусы: не начато, в процессе, подтверждено практикой.
 
-## 2026-12-07 — Day 1
+## 7 декабря 2026 — День 1
 
-- ML foundations: introduced dataset, feature, target, training, inference and prediction; understanding not yet independently verified.
-- Python: described a two-pass price analysis algorithm independently; discussed filtering assumptions, empty inputs and traversal complexity.
-- Type hints: discussed dynamic typing and static checking; practice pending.
-- Exercise 01: in progress. Implement price analysis independently using loops.
-- Next: code review, idiomatic Python, NumPy and first model.
+- Основы ML: познакомились с понятиями датасета, признака, целевой переменной, обучения, инференса и предсказания. Самостоятельное понимание пока не проверено.
+- Python: самостоятельно описан алгоритм анализа цен в два прохода. Обсудили допущения при фильтрации, пустой ввод и сложность обхода.
+- Аннотации типов: обсудили динамическую типизацию и статическую проверку. Практика впереди.
+- Упражнение 01: в процессе. Самостоятельная реализация анализа цен с использованием циклов.
+- Далее: ревью кода, идиоматический Python, NumPy и первая модель.
+- Созданы общие файлы контекста для ChatGPT и Codex.
 
-Existing house-price-prediction project is useful material for review, not evidence of independently mastered ML.
+Существующий проект house-price-prediction можно использовать для разбора, но он не подтверждает самостоятельное владение ML.
 
-Record completed exercises and verified skills here; do not mark topics mastered merely because code exists.
+Фиксируем завершённые задания и проверенные навыки, а не только наличие кода.
