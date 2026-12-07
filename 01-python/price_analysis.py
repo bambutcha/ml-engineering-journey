@@ -1,5 +1,6 @@
-import numpy as np
 """Упражнение 01: вычисление описательных статистик с помощью циклов."""
+
+import numpy as np
 
 
 def analyze_prices_builtin(prices: list[float]) -> dict:
@@ -41,16 +42,17 @@ def analyze_prices(prices: list[float]) -> dict:
 
     return {"average": sum_price / count, "maximum": max_price, "above_average": price_above_avg}
 
+
 def analyze_prices_numpy(prices: list[float]) -> dict:
     """Вычисляет описательные статистики с помощью NumPy."""
 
     if not prices:
         return {}
 
-    new_prices = np.array(prices)
-    avg_price = float(new_prices.mean())
-    max_price = new_prices.max()
-    prices_above_avg = new_prices[new_prices > avg_price]
+    prices_array = np.array(prices)
+    avg_price = float(prices_array.mean())
+    max_price = prices_array.max().item()
+    prices_above_avg = prices_array[prices_array > avg_price]
 
     return {"average": avg_price, "maximum": max_price, "above_average": prices_above_avg.tolist()}
 
