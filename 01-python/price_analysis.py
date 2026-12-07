@@ -8,25 +8,22 @@ def analyze_prices(prices: list[float]) -> dict:
     if not prices:
         return {}
 
-    cnt: int = 0
-    maxPrice: float = -1
-    sumPrice: float = 0
-    avgPrice: float = -1
-    priceUpAvg: list = []
-    
-    for x in prices:
-        if x >= 0:
-            cnt+=1
-            if x > maxPrice: maxPrice = x
-            sumPrice += x
-    
-    avgPrice = sumPrice / cnt
+    count: int = 0
+    max_price: float = prices[0]
+    sum_price: float = 0
+    price_above_avg: list[float] = []
 
     for x in prices:
-        if x > avgPrice:
-            priceUpAvg.append(x)
+        count += 1
+        if x > max_price:
+            max_price = x
+        sum_price += x
 
-    return {"average": avgPrice, "maximum": maxPrice, "above_average": priceUpAvg}
+    for x in prices:
+        if x > sum_price / count:
+            price_above_avg.append(x)
+
+    return {"average": sum_price / count, "maximum": max_price, "above_average": price_above_avg}
 
 
 if __name__ == "__main__":
