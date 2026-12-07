@@ -9,8 +9,8 @@ from price_analysis import (
     analyze_prices_numpy,
 )
 
-def timer(funcs: dict, size: dict) -> None:
-    for size_dataset, price in size.items():
+def timer(funcs: dict[str, Callable[[list[float]], dict]], datasets: dict[int, list[float]],) -> None:
+    for size_dataset, price in datasets.items():
         print(f"Dataset size: {size_dataset}\n")
         for name, func in funcs.items():
             times = []
@@ -34,7 +34,6 @@ small = [random.uniform(-1000, 1000) for _ in range(100)]
 large = [random.uniform(-1000, 1000) for _ in range(10_000)]
 extra = [random.uniform(-1000, 1000) for _ in range(100_000)]
 extra_large = [random.uniform(-1000, 1000) for _ in range(1_000_000)]
-prices = [small, large, extra, extra_large]
 
 dataset: dict = {100: small, 10000: large, 100000: extra, 1000000: extra_large}
 funcs = {"Python loops": analyze_prices, "Python built-ins":analyze_prices_builtin, "NumPy":analyze_prices_numpy}
