@@ -61,9 +61,9 @@ def analyze_prices_numpy_native(prices: np.ndarray) -> dict:
     if not(prices.size):
         return {}
 
-    avg_price: float = float(prices.mean())
-    max_price: int = prices.max().item()
-    prices_above_avg: list = prices[prices > avg_price].tolist()
+    avg_price = prices.mean()
+    max_price = prices.max()
+    prices_above_avg = prices[prices > avg_price]
 
     return {"average": avg_price, "maximum": max_price, "above_average": prices_above_avg}
 
