@@ -8,10 +8,14 @@ from price_analysis import (
     analyze_prices,
     analyze_prices_builtin,
     analyze_prices_numpy,
-    analyze_prices_numpy_native
+    analyze_prices_numpy_native,
 )
 
-def timer(funcs: dict[str, Callable[..., dict]], datasets: dict[int, list[float]],) -> None:
+
+def timer(
+    funcs: dict[str, Callable[..., dict]],
+    datasets: dict[int, list[float]],
+) -> None:
     for size_dataset, price in datasets.items():
         print(f"Dataset size: {size_dataset}\n")
         for name, func in funcs.items():
@@ -31,7 +35,9 @@ def timer(funcs: dict[str, Callable[..., dict]], datasets: dict[int, list[float]
             max_time = max(times)
             avg_time = mean(times)
             med_time = median(times)
-            print(f"{name}:\n\tMean: {avg_time*1000:.3f} ms\n\tMedian: {med_time*1000:.3f} ms\n\t Min: {min_time*1000:.3f} ms\n\t Max: {max_time*1000:.3f} ms\n\n")
+            print(
+                f"{name}:\n\tMean: {avg_time * 1000:.3f} ms\n\tMedian: {med_time * 1000:.3f} ms\n\t Min: {min_time * 1000:.3f} ms\n\t Max: {max_time * 1000:.3f} ms\n\n"
+            )
 
 
 random.seed(42)
@@ -42,8 +48,12 @@ extra = [random.uniform(-1000, 1000) for _ in range(100_000)]
 extra_large = [random.uniform(-1000, 1000) for _ in range(1_000_000)]
 
 dataset: dict = {100: small, 10000: large, 100000: extra, 1000000: extra_large}
-funcs = {"Python loops": analyze_prices, "Python built-ins":analyze_prices_builtin, "NumPy":analyze_prices_numpy, "NumPy Native": analyze_prices_numpy_native}
+funcs = {
+    "Python loops": analyze_prices,
+    "Python built-ins": analyze_prices_builtin,
+    "NumPy": analyze_prices_numpy,
+    "NumPy Native": analyze_prices_numpy_native,
+}
 
 
 timer(funcs, dataset)
-
