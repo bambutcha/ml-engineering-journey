@@ -4,19 +4,19 @@ def variance(numbers: list[float]) -> float:
         raise ValueError("Список чисел не должен быть пустым")
 
     var = 0
-    n   = len(numbers)
+    n = len(numbers)
     avg = sum(numbers) / n
 
     for number in numbers:
-        var += (number - avg)**2
+        var += (number - avg) ** 2
 
-    return var/n
+    return var / n
 
 
 def standard_deviation(numbers: list[float]) -> float:
     """Вычисляет стандартное отклонение."""
 
-    return variance(numbers)**0.5
+    return variance(numbers) ** 0.5
 
 
 import numpy as np
@@ -24,12 +24,12 @@ import numpy as np
 
 def variance_numpy(numbers: np.ndarray) -> float:
     """Вычисляет дисперсию с помощью векторизации."""
-    if not numbers:
+    if not np.size(numbers):
         raise ValueError("Список чисел не должен быть пустым")
 
-    return (sum((numbers - numbers.mean())**2)) / len(numbers)
+    return (np.sum((numbers - numbers.mean()) ** 2)) / len(numbers)
 
 
 def standard_deviation_numpy(numbers: np.ndarray) -> float:
     """Вычисляет стандартное отклонение с помощью NumPy."""
-    return variance_numpy(numbers)**0.5
+    return variance_numpy(numbers) ** 0.5
