@@ -1,8 +1,9 @@
 def variance(numbers: list[float]) -> float:
     """Вычисляет дисперсию."""
     if not numbers:
-        raise ValueError
+        raise ValueError("Список чисел не должен быть пустым")
 
+    var = 0
     n   = len(numbers)
     avg = sum(numbers) / n
 
@@ -14,8 +15,6 @@ def variance(numbers: list[float]) -> float:
 
 def standard_deviation(numbers: list[float]) -> float:
     """Вычисляет стандартное отклонение."""
-    if not numbers:
-        raise ValueError
 
     return variance(numbers)**0.5
 
