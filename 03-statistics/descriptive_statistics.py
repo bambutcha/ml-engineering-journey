@@ -19,5 +19,17 @@ def standard_deviation(numbers: list[float]) -> float:
     return variance(numbers)**0.5
 
 
+import numpy as np
 
-    
+
+def variance_numpy(numbers: np.ndarray) -> float:
+    """Вычисляет дисперсию с помощью векторизации."""
+    if not numbers:
+        raise ValueError("Список чисел не должен быть пустым")
+
+    return (sum((numbers - numbers.mean())**2)) / len(numbers)
+
+
+def standard_deviation_numpy(numbers: np.ndarray) -> float:
+    """Вычисляет стандартное отклонение с помощью NumPy."""
+    return variance_numpy(numbers)**0.5
