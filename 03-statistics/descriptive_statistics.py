@@ -1,3 +1,6 @@
+import numpy as np
+
+
 def variance(numbers: list[float]) -> float:
     """Вычисляет дисперсию."""
     if not numbers:
@@ -17,9 +20,6 @@ def standard_deviation(numbers: list[float]) -> float:
     """Вычисляет стандартное отклонение."""
 
     return variance(numbers) ** 0.5
-
-
-import numpy as np
 
 
 def variance_numpy(numbers: np.ndarray) -> float:
