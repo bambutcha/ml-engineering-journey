@@ -27,7 +27,7 @@ def variance_numpy(numbers: np.ndarray) -> float:
     if not np.size(numbers):
         raise ValueError("Список чисел не должен быть пустым")
 
-    return (np.sum((numbers - numbers.mean()) ** 2)) / len(numbers)
+    return float(np.mean((numbers - numbers.mean()) ** 2))
 
 
 def standard_deviation_numpy(numbers: np.ndarray) -> float:
