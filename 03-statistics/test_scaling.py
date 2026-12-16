@@ -14,7 +14,7 @@ from scaling import standardize, min_max_scale
         (np.array([5]), np.array([0])),
     ],
 )
-def test_standartize(numbers, expected):
+def test_standardize(numbers, expected):
     assert standardize(numbers) == pytest.approx(expected, abs=0.001)
 
 
