@@ -5,7 +5,7 @@ from scaling import standardize, min_max_scale
 
 
 @pytest.mark.parametrize(
-    "numbers_std, expected_std",
+    "numbers, expected",
     [
         (np.array([2, 2, 6, 6]), np.array([-1, -1, 1, 1])),
         (np.array([0, 0, 8, 8]), np.array([-1, -1, 1, 1])),
@@ -14,8 +14,12 @@ from scaling import standardize, min_max_scale
         (np.array([5]), np.array([0])),
     ],
 )
+def test_standartize(numbers, expected):
+    assert standardize(numbers) == pytest.approx(expected, abs=0.001)
+
+
 @pytest.mark.parametrize(
-    "numbers_mm, expected_mm",
+    "numbers, expected",
     [
         (np.array([10, 20, 30, 40, 50]), np.array([0, 0.25, 0.5, 0.75, 1])),
         (np.array([-10, 0, 10]), np.array([0, 0.5, 1])),
@@ -23,10 +27,8 @@ from scaling import standardize, min_max_scale
         (np.array([5]), np.array([0])),
     ],
 )
-
-def test_scaling(numbers_std, expected_std, numbers_mm, expected_mm):
-    assert standardize(numbers_std) == pytest.approx(expected_std, 3)
-    assert min_max_scale(numbers_mm) == pytest.approx(expected_mm, 3)
+def test_min_max_scale(numbers, expected):
+    assert min_max_scale(numbers) == pytest.approx(expected, abs=0.001)
 
 
 def test_empty_numbers():
