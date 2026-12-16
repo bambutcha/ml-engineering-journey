@@ -1,10 +1,14 @@
 import numpy as np
 
 
+def isEmpty(np_array: np.ndarray):
+    if np_array.size == 0:
+        raise ValueError("Данные не должны отсутствовать")
+
+
 def standardize(numbers: np.ndarray) -> np.ndarray:
     """Выполняет стандартизацию данных."""
-    if numbers.size == 0:
-        raise ValueError("Данные не должны отсутствовать")
+    isEmpty(numbers)
 
     avg = numbers.mean()
     std = numbers.std()
@@ -15,4 +19,13 @@ def standardize(numbers: np.ndarray) -> np.ndarray:
     return (numbers - avg) / std
 
 
-print(standardize(np.array([2, 2, 6, 6])))
+def min_max_scale(numbers: np.ndarray) -> np.ndarray:
+    """Выполняет Min-Max нормализацию данных."""
+    minimum = min(numbers)
+    maximum = max(numbers)
+    max_minus_min = maximum - minimum
+
+    if max_minus_min == 0:
+        max_minus_min = 1
+
+    return (numbers - minimum) / max_minus_min
