@@ -28,6 +28,9 @@ class StandardScaler:
         validate_not_empty(X)
         validate_2d(X)
 
+        if self.means is None or self.stds is None:
+            raise ValueError("Сначала необходимо вызвать fit()")
+
         if not (X.shape[1] == self.means.size):
             raise ValueError("Количество признаков не совпадает с количеством сохранённых средних значений.")
 
