@@ -51,6 +51,12 @@ def test_standardize_features(numbers, expected):
 def test_empty_numbers():
     with pytest.raises(ValueError):
         standardize(np.array([]))
+
+    with pytest.raises(ValueError):
         min_max_scale(np.array([]))
+
+    with pytest.raises(ValueError):
         standardize_features(np.array([]))
+
+    with pytest.raises(ValueError):
         standardize_features(np.array([25, 15, 38]))

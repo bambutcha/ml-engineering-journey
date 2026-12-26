@@ -6,7 +6,7 @@ def validate_not_empty(np_array: np.ndarray) -> None:
         raise ValueError("Данные не должны отсутствовать")
 
 
-def validate_bivariate(np_array: np.ndarray) -> None:
+def validate_2d(np_array: np.ndarray) -> None:
     if np_array.ndim != 2:
         raise ValueError("Массив должен быть двумерным")
 
@@ -40,7 +40,7 @@ def min_max_scale(numbers: np.ndarray) -> np.ndarray:
 
 def standardize_features(numbers: np.ndarray) -> np.ndarray:
     validate_not_empty(numbers)
-    validate_bivariate(numbers)
+    validate_2d(numbers)
 
     means = numbers.mean(axis=0)
     stds = numbers.std(axis=0)
