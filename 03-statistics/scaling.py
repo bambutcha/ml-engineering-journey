@@ -39,6 +39,7 @@ def min_max_scale(numbers: np.ndarray) -> np.ndarray:
 
 
 def standardize_features(numbers: np.ndarray) -> np.ndarray:
+    """Выполняет стандартизацию данных двумерного массива."""
     validate_not_empty(numbers)
     validate_2d(numbers)
 
@@ -47,3 +48,16 @@ def standardize_features(numbers: np.ndarray) -> np.ndarray:
     stds[stds == 0] = 1
 
     return (numbers - means) / stds
+
+
+def min_max_scale_features(numbers: np.ndarray) -> np.ndarray:
+    """Выполняет Min-Max нормализацию данных двумерного массива."""
+    validate_not_empty(numbers)
+    validate_2d(numbers)
+
+    minimum = np.min(numbers, axis=0)
+    maximum = np.max(numbers, axis=0)
+    max_minus_min = maximum - minimum
+    max_minus_min[max_minus_min == 0] = 1
+
+    return (numbers - minimum) / max_minus_min
