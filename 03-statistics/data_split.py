@@ -10,25 +10,34 @@ def train_test_split(
     len_x = X.shape[0]
     len_y = y.shape[0]
 
-    rng = np.random.default_rng(seed)
-    indices_x = rng.permutation(len_x)
-    indices_y = rng.permutation(len_y)
+    if len_x != len_y:
+        raise ValueError("Неполные данные.")
 
-    split_x = int(len(indices_x) * test_size)
-    split_y = int(len(indices_y) * test_size)
-    x_train_indices = indices_x[split_x:]
-    x_test_indices  = indices_x[:split_x]
-    y_train_indices = indices_x[split_y:]
-    y_test_indices  = indices_x[:split_y]
+    if test_size > 1 or test_size < 0:
+        raise ValueError("Коэфициент выборки должен быть от 0 до 1.")
+
+    rng = np.random.default_rng(seed)
+    indices = rng.permutation(len_x)
+
+    split_x = int(len(indices) * test_size)
+    split_y = int(len(indices) * test_size)
+    x_train_indices = indices[split_x:]
+    x_test_indices  = indices[:split_x]
+    y_train_indices = indices[split_y:]
+    y_test_indices  = indices[:split_y]
 
     x_train = X[x_train_indices]
     x_test  = X[x_test_indices]
     y_train = y[y_train_indices]
     y_test  = y[y_test_indices]
 
+    if np.size(x_train) == np.size(x_test) == np.size(y_train) == np.size(y_test) == 0:
+        raise ValueError("После разделения одна из выборок пуста.")
+
     return x_train, x_test, y_train, y_test
 
+if __name__ == "__main__":
 
-X, y = np.array([[30, 1], [40,2], [50, 2], [60, 3], [70, 3]]), np.array([3, 4, 5, 6, 7])
-X_train, X_test, y_train, y_test = train_test_split(X, y)
-print(X_train, X_test, y_train, y_test)
+    X, y = np.array([[30, 1], [40,2], [50, 2], [60, 3], [70, 3]]), np.array([3, 4, 5, 6, 7])
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
+    print(X_train, X_test, y_train, y_test)
