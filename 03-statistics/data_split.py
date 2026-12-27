@@ -13,8 +13,8 @@ def train_test_split(
     if len_x != len_y:
         raise ValueError("Неполные данные.")
 
-    if test_size > 1 or test_size < 0:
-        raise ValueError("Коэфициент выборки должен быть от 0 до 1.")
+    if test_size >= 1 or test_size <= 0:
+        raise ValueError("Коэфициент выборки должен быть от 0 до 1 не включительно.")
 
     rng = np.random.default_rng(seed)
     indices = rng.permutation(len_x)
@@ -31,7 +31,7 @@ def train_test_split(
     y_train = y[y_train_indices]
     y_test  = y[y_test_indices]
 
-    if np.size(x_train) == np.size(x_test) == np.size(y_train) == np.size(y_test) == 0:
+    if np.size(x_train) == 0 or np.size(x_test) == 0 or np.size(y_train) == 0 or np.size(y_test) == 0:
         raise ValueError("После разделения одна из выборок пуста.")
 
     return x_train, x_test, y_train, y_test
